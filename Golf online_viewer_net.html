@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Resilient Golfer: Interactive Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Greens & Warm Neutrals -->
+    <!-- Application Structure Plan: I have designed the application as a thematic dashboard with persistent side navigation. This structure abandons the linear format of the source report in favor of a use-case-driven approach, allowing for rapid, practical access to information. The sections are: 1. Home (high-level overview). 2. Anatomy of an Error (interactive diagnosis of the psychological cascade). 3. Post-Error Protocol (a step-by-step action guide, the core of the app). 4. Mental Toolkit (exploration of specific, evidence-based techniques). 5. Action Plan (training and routine integration). This structure is designed for practical application: a golfer can jump directly to the protocol during an on-course crisis or explore the toolkit and action plan during training. Interaction is centered on clicks to reveal information, keeping the interface clean and focused. -->
+    <!-- Visualization & Content Choices: 1. Error-Recovery Cascade: Report Info (Cognitive-Emotional-Physiological chain) -> Goal (Organize/Relate) -> Viz (HTML/CSS interactive flow diagram) -> Interaction (Click each stage to reveal details) -> Justification (Visualizes the chain reaction more clearly than text) -> Library/Method (HTML/CSS/JS). 2. Reset Protocol: Report Info (Phases I, II, III) -> Goal (Organize/Inform) -> Viz (Interactive accordion/tabs) -> Interaction (Click each phase to expand actions) -> Justification (Simulates a step-by-step process a golfer can follow in real-time) -> Library/Method (HTML/CSS/JS). 3. Cognitive Restructuring Table: Report Info (Table of negative thoughts vs. reframes) -> Goal (Compare) -> Viz (Interactive table) -> Interaction (Hover/click on a row to highlight and connect the negative thought with its reframe) -> Justification (Makes the problem-solution connection more dynamic and memorable) -> Library/Method (HTML/CSS/JS). 4. Action Plan: Report Info (Table of training actions) -> Goal (Organize/Inform) -> Viz (Structured card layout) -> Interaction (None, focus on clarity and readability) -> Justification (Presents the plan in a more digestible and modern way than a standard table) -> Library/Method (HTML/CSS). -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F7F4;
+            color: #3F3F3F;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        .nav-link.active {
+            background-color: #E9E8E4;
+            color: #2C5F2D;
+            border-left-color: #2C5F2D;
+        }
+        .nav-link:hover {
+            background-color: #E9E8E4;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid #E9E8E4;
+            border-radius: 0.75rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .btn-primary {
+            background-color: #2C5F2D;
+            color: #FFFFFF;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #214922;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .interactive-table tr:not(:first-child) {
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .interactive-table tr:not(:first-child):hover {
+            background-color: #F0FFF0;
+        }
+    </style>
+</head>
+<body data-rsssl=1 data-rsssl=1 class="antialiased">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 bg-white border-r border-gray-200 flex-shrink-0">
+            <div class="px-6 py-4">
+                <h1 class="text-xl font-bold text-gray-800">The Resilient Golfer</h1>
+<div class="my-8">
+  <img 
+    src="https://alwaysflyingpsychology.com.au/wp-content/uploads/2025/07/Reducida.jpg" 
+    alt="A Golf ball on tee at sunrise symbolizing resilience and focus in golf" 
+    style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" 
+  />
+</div>              
+                <p class="text-sm text-gray-500">Interactive Guide</p>
+            </div>
+            <nav id="main-nav" class="mt-6">
+                <a href="#home" class="nav-link active flex items-center py-3 px-6 text-gray-700 font-semibold">
+                    <span class="mr-3 text-lg">⛳️</span> Home
+                </a>
+                <a href="#anatomy" class="nav-link flex items-center py-3 px-6 text-gray-700 font-semibold">
+                    <span class="mr-3 text-lg">🧠</span> Anatomy of an Error
+                </a>
+                <a href="#protocol" class="nav-link flex items-center py-3 px-6 text-gray-700 font-semibold">
+                    <span class="mr-3 text-lg">🔄</span> Post-Error Protocol
+                </a>
+                <a href="#toolkit" class="nav-link flex items-center py-3 px-6 text-gray-700 font-semibold">
+                    <span class="mr-3 text-lg">🛠️</span> Mental Toolkit
+                </a>
+                <a href="#plan" class="nav-link flex items-center py-3 px-6 text-gray-700 font-semibold">
+                    <span class="mr-3 text-lg">🗓️</span> Action Plan
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 sm:p-8 lg:p-12">
+            
+            <!-- Home Section -->
+            <section id="home" class="content-section active">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">The Margin of Victory is Mental</h2>
+                <p class="text-lg text-gray-600 mb-6">
+                    Welcome to your interactive guide for mastering the mental aspect of golf. At the professional level, the difference isn't in the swing; it's in the mind. This tool is designed to help you transform your response to errors from a state of frustration into a systematic process of recovery. Explore the sections to understand the psychology behind mistakes, learn immediate reset protocols, and master the mental tools that build a champion's resilience.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="card p-6">
+                        <h3 class="font-bold text-xl mb-2 text-green-800">It's Not Perfection, It's Recovery</h3>
+                        <p class="text-gray-600">Golf is not a game of perfect shots, but of managing inevitable mistakes. The winner is the one who recovers fastest and most effectively. This guide focuses on that crucial skill.</p>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="font-bold text-xl mb-2 text-green-800">Toughness is Trained</h3>
+                        <p class="text-gray-600">Mental resilience isn't a gift; it's a skill. The techniques here can be trained and perfected with the same discipline you apply to your short game or your swing.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Anatomy of an Error Section -->
+            <section id="anatomy" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">The Anatomy of a Bad Shot</h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    A single poor shot can trigger a chain reaction that sabotages your round. Understanding this cascade is the first step to interrupting it. Below is the destructive process that follows an error. Click on each stage to see how they connect and how the pressures of professional golf amplify each one.
+                </p>
+                <div id="cascade-container" class="space-y-4">
+                    <!-- Step 1: Cognitive -->
+                    <div class="cascade-step" data-step="1">
+                        <button class="w-full text-left p-4 card flex justify-between items-center">
+                            <h3 class="text-xl font-semibold"><span class="text-green-700">1. Cognitive:</span> The Immediate Judgment</h3>
+                            <span class="text-2xl text-green-700 transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content px-4">
+                            <p class="pt-4 text-gray-600">It begins with a flood of Automatic Negative Thoughts (ANTs). The mind judges ("That was terrible"), catastrophizes ("My round is ruined"), and self-criticizes ("I always fail like this"). These thoughts send distress signals throughout the body, setting the stage for failure.</p>
+                        </div>
+                    </div>
+                    <!-- Arrow -->
+                    <div class="text-center text-3xl text-green-600">↓</div>
+                    <!-- Step 2: Emotional -->
+                    <div class="cascade-step" data-step="2">
+                        <button class="w-full text-left p-4 card flex justify-between items-center">
+                            <h3 class="text-xl font-semibold"><span class="text-green-700">2. Emotional:</span> The Wave of Feeling</h3>
+                            <span class="text-2xl text-green-700 transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content px-4">
+                            <p class="pt-4 text-gray-600">Negative thoughts detonate a wave of detrimental emotions: frustration, anger, anxiety, and a sharp drop in confidence. This emotional chaos prevents rational decision-making for the next shot.</p>
+                        </div>
+                    </div>
+                    <!-- Arrow -->
+                    <div class="text-center text-3xl text-green-600">↓</div>
+                    <!-- Step 3: Physiological -->
+                    <div class="cascade-step" data-step="3">
+                        <button class="w-full text-left p-4 card flex justify-between items-center">
+                            <h3 class="text-xl font-semibold"><span class="text-green-700">3. Physiological:</span> The Body's Response</h3>
+                            <span class="text-2xl text-green-700 transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content px-4">
+                            <p class="pt-4 text-gray-600">The brain activates the "fight or flight" response. Heart rate increases, breathing becomes shallow, and muscles tense up. This response is disastrous for the fine motor control that golf demands.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Post-Error Protocol Section -->
+            <section id="protocol" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Post-Error Reset Protocol</h2>
+                <p class="text-lg text-gray-600 mb-8">
+                    The time it takes to walk to your ball after an error is critical. Instead of letting frustration build, use this structured 3-phase protocol to turn that walk into a recovery ritual. Follow these steps to arrive at your next shot mentally reset and ready to compete.
+                </p>
+                <div id="protocol-accordion" class="space-y-4">
+                    <!-- Phase I -->
+                    <div class="protocol-step">
+                        <button class="w-full text-left p-6 card flex justify-between items-center">
+                            <div>
+                                <p class="text-sm font-semibold text-green-700">PHASE I (First 10 seconds)</p>
+                                <h3 class="text-xl font-bold">Acknowledge & Accept</h3>
+                            </div>
+                            <span class="text-2xl text-green-700 transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content p-6 bg-white rounded-b-lg border-x border-b border-gray-200">
+                            <ul class="list-disc list-inside space-y-3 text-gray-700">
+                                <li><strong>Permission to be Human:</strong> Accept that errors are part of the game. Don't suppress the initial frustration, just acknowledge it without judgment.</li>
+                                <li><strong>Activate "Reset Trigger":</strong> Use a predetermined physical action (deep breath, adjust glove) to signal the start of recovery.</li>
+                                <li><strong>Practice Self-Compassion:</strong> Talk to yourself as you would a good friend. Replace self-criticism with supportive dialogue. "One bad shot doesn't define me. On to the next."</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Phase II -->
+                    <div class="protocol-step">
+                        <button class="w-full text-left p-6 card flex justify-between items-center">
+                            <div>
+                                <p class="text-sm font-semibold text-green-700">PHASE II (Next 30 seconds)</p>
+                                <h3 class="text-xl font-bold">Regulate & Re-center</h3>
+                            </div>
+                            <span class="text-2xl text-green-700 transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content p-6 bg-white rounded-b-lg border-x border-b border-gray-200">
+                            <p class="mb-4 text-gray-700">Counteract the body's stress response with controlled breathing to activate the parasympathetic (calm) nervous system.</p>
+                            <ul class="list-disc list-inside space-y-3 text-gray-700">
+                                <li><strong>Recovery Breath:</strong> 3 deep, abdominal breaths. Ensure each exhale is longer than the inhale. Visualize tension leaving your body.</li>
+                                <li><strong>4-7-8 Technique (for extreme stress):</strong> Inhale through the nose (4s), hold (7s), exhale slowly through the mouth (8s). Repeat 3 times.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Phase III -->
+                    <div class="protocol-step">
+                        <button class="w-full text-left p-6 card flex justify-between items-center">
+                             <div>
+                                <p class="text-sm font-semibold text-green-700">PHASE III (Walk to the next shot)</p>
+                                <h3 class="text-xl font-bold">Reframe & Refocus</h3>
+                            </div>
+                            <span class="text-2xl text-green-700 transform transition-transform duration-300">+</span>
+                        </button>
+                        <div class="accordion-content p-6 bg-white rounded-b-lg border-x border-b border-gray-200">
+                           <p class="mb-4 text-gray-700">Use the "Think Box" vs. "Play Box" metaphor to structure your mental process.</p>
+                            <ul class="list-disc list-inside space-y-3 text-gray-700">
+                                <li><strong>"Think Box" (The walk):</strong> Analyze the new situation (lie, distance, wind). Make a clear, committed decision about the next shot. This is for problem-solving, not ruminating on the past.</li>
+                                <li><strong>"Play Box" (The address area):</strong> Once the decision is made, all analysis stops. The focus becomes 100% on executing your pre-shot routine. Here, you don't think, you perform.</li>
+                                <li><strong>Focus on Process:</strong> Your goal is not to "make up for the shot," but to "execute my routine perfectly." This reduces anxiety and improves the outcome.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mental Toolkit Section -->
+            <section id="toolkit" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Mental Toolkit</h2>
+                 <p class="text-lg text-gray-600 mb-8">
+                    The reset protocol is powered by fundamental psychological skills. Mastering these techniques not only enhances immediate recovery but also builds long-term resilience. Explore these key tools to strengthen your mental game.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="card p-6">
+                        <h3 class="font-bold text-xl mb-2 text-green-800">Cognitive Restructuring</h3>
+                        <p class="text-gray-600 mb-4">Learn to identify, challenge, and replace negative thoughts with more realistic and productive ones. It's not events, but our interpretation of them, that causes distress.</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left text-gray-500 interactive-table">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3">Common Negative Thought</th>
+                                        <th scope="col" class="px-6 py-3">Productive Reframe</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-white border-b">
+                                        <td class="px-6 py-4 font-medium text-gray-900">"I just ruined my round."</td>
+                                        <td class="px-6 py-4">"That hole is in the past. My only task now is to execute my routine on this shot."</td>
+                                    </tr>
+                                    <tr class="bg-white border-b">
+                                        <td class="px-6 py-4 font-medium text-gray-900">"I can't miss this shot."</td>
+                                        <td class="px-6 py-4">"My goal is to commit to my choice and execute a swing with good tempo."</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="px-6 py-4 font-medium text-gray-900">"The wind is going to kill my shot."</td>
+                                        <td class="px-6 py-4">"The wind is a factor. I'll pick a smart target and commit. It's a challenge, not a sentence."</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="font-bold text-xl mb-2 text-green-800">Elite Visualization</h3>
+                        <p class="text-gray-600">Reinforce the neural pathways for success. Don't just see the perfect trajectory (outcome), also visualize the *feeling* of a fluid swing and solid impact (process). Involve all your senses.</p>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="font-bold text-xl mb-2 text-green-800">Pre-Shot Routine</h3>
+                        <p class="text-gray-600">Your psychological anchor. A consistent routine creates a "bubble" of control, reduces anxiety, and automates the transition from thinking to acting. It must be deliberate and non-negotiable.</p>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="font-bold text-xl mb-2 text-green-800">Applied Mindfulness</h3>
+                        <p class="text-gray-600">Pay attention to the present moment without judgment. Observe your thoughts and emotions as passing events, rather than being consumed by them. Use "mindful walking" between shots to anchor yourself in the now.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Plan Section -->
+            <section id="plan" class="content-section">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Forging Mental Toughness</h2>
+                <p class="text-lg text-gray-600 mb-8">
+                   On-course resilience is built with systematic off-course training. Integrate these practices into your routine to make mental recovery automatic and effective. This is your action plan for sustained mental performance.
+                </p>
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 border-l-4 border-green-700 pl-4">Daily (Off-Course)</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="card p-4"><p><strong>Mindfulness Meditation (10 min):</strong> Improves focus and present-moment awareness.</p></div>
+                            <div class="card p-4"><p><strong>Gratitude Practice (5 min):</strong> Cultivates a positive mindset.</p></div>
+                            <div class="card p-4"><p><strong>Success Visualization (5 min):</strong> Reinforces confidence before sleep.</p></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 border-l-4 border-green-700 pl-4">Pre-Round</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="card p-4"><p><strong>Review Process Goals:</strong> Focus on mental targets ("full commitment"), not outcome goals.</p></div>
+                            <div class="card p-4"><p><strong>Mental Warm-up (10 min):</strong> Use breathing and visualization to enter a state of calm focus.</p></div>
+                        </div>
+                    </div>
+                     <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 border-l-4 border-green-700 pl-4">During Round</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="card p-4"><p><strong>Commit to Routine:</strong> Execute it consistently and deliberately on every shot.</p></div>
+                            <div class="card p-4"><p><strong>Post-Error Reset Protocol:</strong> Apply the 3-phase protocol immediately after a bad shot.</p></div>
+                            <div class="card p-4"><p><strong>One Shot at a Time Focus:</strong> Keep your mind anchored to the present task.</p></div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4 border-l-4 border-green-700 pl-4">Post-Round</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="card p-4"><p><strong>Complete Structured Journal:</strong> Evaluate technical and mental performance.</p></div>
+                            <div class="card p-4"><p><strong>Reflect & Plan:</strong> Set a specific mental goal for the next session.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('#main-nav a');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            function showSection(hash) {
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                    if ('#' + section.id === hash) {
+                        section.classList.add('active');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === hash) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetHash = this.getAttribute('href');
+                    history.pushState(null, null, targetHash);
+                    showSection(targetHash);
+                });
+            });
+            
+            const initialHash = window.location.hash || '#home';
+            showSection(initialHash);
+
+            window.addEventListener('popstate', function() {
+                const popHash = window.location.hash || '#home';
+                showSection(popHash);
+            });
+
+            function setupAccordion(containerSelector) {
+                const accordionButtons = document.querySelectorAll(`${containerSelector} button`);
+                accordionButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const content = button.nextElementSibling;
+                        const icon = button.querySelector('span:last-child');
+                        const isOpening = !content.style.maxHeight;
+
+                        if (containerSelector === '#protocol-accordion') {
+                            document.querySelectorAll('#protocol-accordion .accordion-content').forEach(item => {
+                                item.style.maxHeight = null;
+                                item.previousElementSibling.querySelector('span:last-child').style.transform = 'rotate(0deg)';
+                            });
+                        }
+
+                        if (isOpening) {
+                            content.style.maxHeight = content.scrollHeight + "px";
+                            icon.style.transform = 'rotate(45deg)';
+                            if(containerSelector === '#protocol-accordion') icon.style.transform = 'rotate(180deg)';
+                        } else {
+                            content.style.maxHeight = null;
+                            icon.style.transform = 'rotate(0deg)';
+                        }
+                    });
+                });
+            }
+            
+            setupAccordion('#cascade-container');
+            setupAccordion('#protocol-accordion');
+        });
+    </script>
+
+</body>
+</html>
